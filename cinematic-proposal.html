@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Cinematic Proposal 💍</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI,sans-serif;
+color:white;
+text-align:center;
+background:black;
+overflow-x:hidden;
+}
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+video.bg{
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+object-fit:cover;
+z-index:-1;
+filter:brightness(0.4);
+}
+button{
+padding:14px 24px;
+border:none;
+border-radius:40px;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+transition:.3s;
+}
+button:hover{transform:scale(1.1);}
+.card{
+background:rgba(255,255,255,0.1);
+padding:20px;
+margin:10px;
+border-radius:20px;
+animation:fadeUp 1s ease;
+}
+.hidden{display:none;}
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px);}
+to{opacity:1;transform:translateY(0);}
+}
+#ring3d{
+font-size:90px;
+transform-style:preserve-3d;
+animation:rotate 4s linear infinite;
+}
+@keyframes rotate{
+from{transform:rotateY(0deg);}
+to{transform:rotateY(360deg);}
+}
+.heart{
+position:fixed;
+color:red;
+font-size:22px;
+animation:float 5s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+#meter{
+width:250px;height:20px;
+background:#333;
+border-radius:20px;
+overflow:hidden;
+margin-top:15px;
+}
+#meterFill{
+height:100%;
+width:0%;
+background:#ff4d6d;
+transition:1s;
+}
+</style>
+</head>
+
+<body>
+
+<video class="bg" autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-a-couple-walking-under-the-stars-1579/1080p.mp4">
+</video>
+
+<section id="opening">
+<h1 id="typing"></h1>
+<button onclick="start()">Start Our Story ❤️</button>
+</section>
+
+<section id="timeline" class="hidden">
+<h1>Our Journey ❤️</h1>
+<div class="card">🤝 First Meet — destiny started here.</div>
+<div class="card">😂 First Laugh — happiness unlocked.</div>
+<div class="card">😅 First Fight — love survived.</div>
+<div class="card">📸 Memories — forever moments.</div>
+<button onclick="fun()">Next 😏</button>
+</section>
+
+<section id="fun" class="hidden">
+<h1>Live Love Meter 💓</h1>
+<button onclick="increase()">Increase Love 😈</button>
+<div id="meter"><div id="meterFill"></div></div>
+<br>
+<button onclick="hearts()">Hug 🤗</button>
+<button onclick="fakeEnd()">Continue</button>
+</section>
+
+<section id="fake" class="hidden">
+<h1>Thank you for being part of my life… The End</h1>
+</section>
+
+<section id="proposal" class="hidden">
+<div id="ring3d">💍</div>
+<h1>Will you be mine forever?</h1>
+<button onclick="yes()">YES ❤️</button>
+<button onclick="move(this)">THINK AGAIN 😜</button>
+<h2 id="result"></h2>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+let msg="Wait… before you scroll… I need to tell you something important…";
+let i=0;
+function type(){
+if(i<msg.length){
+typing.innerHTML+=msg.charAt(i);
+i++;
+setTimeout(type,40);
+}}
+type();
+
+function start(){
+opening.classList.add("hidden");
+timeline.classList.remove("hidden");
+}
+function fun(){
+timeline.classList.add("hidden");
+document.getElementById("fun").classList.remove("hidden");
+}
+let love=0;
+function increase(){
+love+=20;
+if(love>100) love=100;
+meterFill.style.width=love+"%";
+}
+function hearts(){
+for(let i=0;i<20;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+}}
+function fakeEnd(){
+document.getElementById("fun").classList.add("hidden");
+document.getElementById("fake").classList.remove("hidden");
+setTimeout(()=>{
+fake.classList.add("hidden");
+proposal.classList.remove("hidden");
+},3000);
+}
+function yes(){
+result.innerHTML="She Said YES ❤️ 🎉";
+confetti();
+hearts();
+}
+function move(btn){
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+}
+</script>
+
+</body>
+</html>
